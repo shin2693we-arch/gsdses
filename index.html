@@ -21,10 +21,1101 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --bg-canvas: #f7f8fa;
+        --bg-surface: #ffffff;
+        --border-subtle: #e2e8f0;
+        --border-muted: #f1f5f9;
+        --border-input: #cbd5e1;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --accent: #1d4ed8;
+        --accent-hover: #1e40af;
+        --accent-active: #1e3a8a;
+        --accent-ring: rgba(29, 78, 216, 0.16);
+        --free-text: #047857;
+        --free-bg: #ecfdf5;
+        --free-bar: #059669;
+        --add-text: #b45309;
+        --add-bg: #fffbeb;
+        --add-bar: #f59e0b;
+        --paid-text: #be123c;
+        --paid-bg: #fff1f2;
+        --paid-bar: #e11d48;
+        --font-sans: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* 필수 맨 위 제목 줄: 왼쪽 제목·유형, 같은 줄 오른쪽 끝 제작자 표기 */
+      .site-header {
+        width: 100%;
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .header-inner {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 64px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .app-title {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .creator-credit {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #334155;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .main-container {
+        flex: 1;
+        width: 100%;
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 40px 24px 56px;
+      }
+
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        align-items: start;
+      }
+
+      .panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        padding: 32px;
+      }
+
+      .panel-heading {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+      }
+
+      .panel-desc {
+        margin: 6px 0 24px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .calc-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .field-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #1e293b;
+        margin-bottom: 6px;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .field-input {
+        width: 100%;
+        height: 48px;
+        padding: 0 44px 0 16px;
+        font-size: 1rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-primary);
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-input);
+        border-radius: 8px;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+        -moz-appearance: textfield;
+      }
+
+      .field-input::-webkit-inner-spin-button,
+      .field-input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .field-input::placeholder {
+        font-family: var(--font-sans);
+        color: #94a3b8;
+      }
+
+      .field-input:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-ring);
+      }
+
+      .input-unit {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 16px;
+        display: flex;
+        align-items: center;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .button-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: 8px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        height: 48px;
+        border-radius: 8px;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        cursor: pointer;
+        border: none;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-primary {
+        flex: 1;
+        padding: 0 24px;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: var(--accent);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .btn-primary:active {
+        background-color: var(--accent-active);
+      }
+
+      .btn-primary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .btn-secondary {
+        padding: 0 16px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background-color: #f1f5f9;
+        flex-shrink: 0;
+      }
+
+      .btn-secondary:hover {
+        color: var(--text-primary);
+        background-color: #e2e8f0;
+      }
+
+      .btn-secondary:focus-visible {
+        outline: 2px solid #94a3b8;
+        outline-offset: 2px;
+      }
+
+      .preset-bar {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .preset-title {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      .preset-btn {
+        padding: 6px 10px;
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #334155;
+        background-color: #f8fafc;
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+
+      .preset-btn:hover {
+        color: var(--accent);
+        background-color: #eff6ff;
+        border-color: #bfdbfe;
+      }
+
+      .preset-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      /* 오른쪽 결과 영역 */
+      .result-heading {
+        margin: 0 0 24px;
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+      }
+
+      .empty-state {
+        padding: 40px 12px;
+        text-align: center;
+        border-top: 1px solid var(--border-muted);
+        border-bottom: 1px solid var(--border-muted);
+      }
+
+      .empty-state-title {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #334155;
+      }
+
+      .empty-state-desc {
+        margin: 6px 0 0;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .error-box {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: var(--paid-bg);
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .error-icon {
+        width: 20px;
+        height: 20px;
+        color: #dc2626;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .error-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #9f1239;
+      }
+
+      .error-desc {
+        margin: 4px 0 0;
+        font-size: 0.875rem;
+        color: #be123c;
+      }
+
+      .result-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .result-summary {
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      .result-summary.status-free {
+        background-color: var(--free-bg);
+      }
+
+      .result-summary.status-add {
+        background-color: var(--add-bg);
+      }
+
+      .result-summary.status-paid {
+        background-color: var(--paid-bg);
+      }
+
+      .summary-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .summary-label {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+      .payment-figure {
+        margin: 4px 0 0;
+        font-size: 1.875rem;
+        font-weight: 700;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+      }
+
+      .payment-unit {
+        margin-left: 4px;
+        font-family: var(--font-sans);
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .judgment-block {
+        text-align: right;
+      }
+
+      .judgment-value {
+        margin-top: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 1.125rem;
+        font-weight: 700;
+      }
+
+      .status-free .judgment-value,
+      .status-free .shortfall-text {
+        color: var(--free-text);
+      }
+
+      .status-add .judgment-value,
+      .status-add .shortfall-text {
+        color: var(--add-text);
+      }
+
+      .status-paid .judgment-value,
+      .status-paid .shortfall-text {
+        color: var(--paid-text);
+      }
+
+      .shortfall-row {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .shortfall-text {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .shortfall-amount {
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-secondary);
+        white-space: nowrap;
+      }
+
+      .progress-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .progress-ratio {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        color: #1e293b;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 9999px;
+        overflow: hidden;
+        background-color: #f1f5f9;
+      }
+
+      .progress-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .progress-fill-free {
+        fill: var(--free-bar);
+      }
+
+      .progress-fill-add {
+        fill: var(--add-bar);
+      }
+
+      .progress-fill-paid {
+        fill: var(--paid-bar);
+      }
+
+      .breakdown-list {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--border-muted);
+      }
+
+      .breakdown-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        font-size: 0.875rem;
+        border-bottom: 1px solid var(--border-muted);
+      }
+
+      .breakdown-row:last-child {
+        border-bottom: none;
+      }
+
+      .breakdown-row dt {
+        color: var(--text-secondary);
+      }
+
+      .breakdown-row dd {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .breakdown-row.is-total dt {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .breakdown-row.is-total dd {
+        font-weight: 700;
+      }
+
+      .rules-section {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-muted);
+      }
+
+      .rules-heading {
+        margin: 0 0 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .rules-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .rules-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      .rule-name {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .rule-name.is-free {
+        color: var(--free-text);
+      }
+
+      .rule-name.is-add {
+        color: var(--add-text);
+      }
+
+      .rule-name.is-paid {
+        color: var(--paid-text);
+      }
+
+      .rule-formula {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .icon-sm {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .icon-md {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 900px) {
+        .workspace-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .header-inner {
+          padding: 0 16px;
+          gap: 12px;
+        }
+
+        .app-title {
+          font-size: 1rem;
+        }
+
+        .creator-credit {
+          font-size: 0.75rem;
+        }
+
+        .main-container {
+          padding: 24px 16px 40px;
+        }
+
+        .panel {
+          padding: 22px 18px;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-[#F7F8FA] text-slate-900 antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <!-- 앱 화면 맨 위 제목 줄 (필수 제작자 표기 포함) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <h1 class="app-title">무료배송.결제 금액 계산기(B형)</h1>
+        <span class="creator-credit">제작자: 신동현</span>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div class="workspace-grid">
+        <!-- 왼쪽: 입력 영역 -->
+        <section class="panel" aria-labelledby="input-section-title">
+          <h2 id="input-section-title" class="panel-heading">금액 입력</h2>
+          <p class="panel-desc">
+            상품 정가, 할인 금액, 무료배송 기준을 입력한 뒤 계산하기 버튼을 눌러주세요.
+          </p>
+
+          <form id="shipping-form" class="calc-form" novalidate>
+            <div class="field-group">
+              <label for="regular-price" class="field-label">상품 정가</label>
+              <div class="input-wrap">
+                <input
+                  id="regular-price"
+                  name="regularPrice"
+                  type="number"
+                  inputmode="numeric"
+                  class="field-input"
+                  placeholder="예: 35000"
+                  autocomplete="off"
+                />
+                <span class="input-unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="discount-amount" class="field-label">할인 금액</label>
+              <div class="input-wrap">
+                <input
+                  id="discount-amount"
+                  name="discountAmount"
+                  type="number"
+                  inputmode="numeric"
+                  class="field-input"
+                  placeholder="예: 5000"
+                  autocomplete="off"
+                />
+                <span class="input-unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="free-shipping-threshold" class="field-label">무료배송 기준</label>
+              <div class="input-wrap">
+                <input
+                  id="free-shipping-threshold"
+                  name="freeShippingThreshold"
+                  type="number"
+                  inputmode="numeric"
+                  class="field-input"
+                  placeholder="예: 30000"
+                  autocomplete="off"
+                />
+                <span class="input-unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" class="btn-primary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="8" y1="6" x2="16" y2="6"></line>
+                  <line x1="16" y1="14" x2="16" y2="18"></line>
+                  <path d="M16 10h.01"></path>
+                  <path d="M12 10h.01"></path>
+                  <path d="M8 10h.01"></path>
+                  <path d="M12 14h.01"></path>
+                  <path d="M8 14h.01"></path>
+                  <path d="M12 18h.01"></path>
+                  <path d="M8 18h.01"></path>
+                </svg>
+                계산하기
+              </button>
+              <button type="button" id="reset-btn" class="btn-secondary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                초기화
+              </button>
+            </div>
+          </form>
+
+          <div class="preset-bar">
+            <span class="preset-title">빠른 예시 입력:</span>
+            <button type="button" class="preset-btn" data-regular="35000" data-discount="5000" data-threshold="30000">
+              무료배송 예시
+            </button>
+            <button type="button" class="preset-btn" data-regular="30000" data-discount="3000" data-threshold="30000">
+              추가 구매 안내 예시
+            </button>
+            <button type="button" class="preset-btn" data-regular="25000" data-discount="5000" data-threshold="30000">
+              배송비 부과 예시
+            </button>
+          </div>
+        </section>
+
+        <!-- 오른쪽: 계산 결과 및 판정 기준 -->
+        <section class="panel" aria-labelledby="result-section-title" aria-live="polite">
+          <h2 id="result-section-title" class="result-heading">계산 결과</h2>
+
+          <!-- 초기 안내 상태 -->
+          <div id="empty-state" class="empty-state">
+            <p class="empty-state-title">아직 계산된 결과가 없습니다.</p>
+            <p class="empty-state-desc">
+              왼쪽 입력칸에 금액을 입력하고 ‘계산하기’를 누르면 결제 금액과 무료배송 판정이 표시됩니다.
+            </p>
+          </div>
+
+          <!-- 입력 검증 오류 상태 -->
+          <div id="error-state" class="error-box hidden" role="alert">
+            <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div>
+              <p id="error-message" class="error-title">값을 확인해 주세요</p>
+              <p class="error-desc">
+                모든 항목은 빈칸 없이 0 이상의 숫자로 입력해야 하며, 할인 금액은 상품 정가보다 클 수 없습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 정상 계산 결과 상태 -->
+          <div id="result-state" class="result-stack hidden">
+            <div id="result-summary" class="result-summary status-free">
+              <div class="summary-top">
+                <div>
+                  <p class="summary-label">결제 금액</p>
+                  <p class="payment-figure">
+                    <span id="payment-amount-value">0</span><span class="payment-unit">원</span>
+                  </p>
+                </div>
+
+                <div class="judgment-block">
+                  <p class="summary-label">배송 판정</p>
+                  <div class="judgment-value">
+                    <!-- 무료배송 아이콘 -->
+                    <svg id="icon-free" class="icon-md hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                    <!-- 추가 구매 안내 아이콘 -->
+                    <svg id="icon-add" class="icon-md hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                      <path d="M3 6h18"></path>
+                      <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <!-- 배송비 부과 아이콘 -->
+                    <svg id="icon-paid" class="icon-md hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                      <path d="M15 18H9"></path>
+                      <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+                      <circle cx="17" cy="18" r="2"></circle>
+                      <circle cx="7" cy="18" r="2"></circle>
+                    </svg>
+                    <span id="judgment-label">무료배송</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 부족분 안내 (무료배송이면 숨김) -->
+              <div id="shortfall-row" class="shortfall-row hidden">
+                <p id="shortfall-message" class="shortfall-text"></p>
+                <span id="shortfall-amount" class="shortfall-amount"></span>
+              </div>
+            </div>
+
+            <!-- 무료배송 기준 충족 현황 -->
+            <div>
+              <div class="progress-header">
+                <span>무료배송 기준 충족 현황</span>
+                <span id="progress-ratio" class="progress-ratio">0원 / 0원</span>
+              </div>
+              <div
+                id="progress-bar"
+                class="progress-track"
+                role="progressbar"
+                aria-label="무료배송 기준 달성률"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <svg class="progress-svg" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                  <rect id="progress-rect" x="0" y="0" width="0" height="8" class="progress-fill-free"></rect>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 상세 계산 내역 -->
+            <dl class="breakdown-list">
+              <div class="breakdown-row">
+                <dt>상품 정가</dt>
+                <dd id="detail-regular">0원</dd>
+              </div>
+              <div class="breakdown-row">
+                <dt>할인 금액</dt>
+                <dd id="detail-discount">-0원</dd>
+              </div>
+              <div class="breakdown-row is-total">
+                <dt>결제 금액</dt>
+                <dd id="detail-payment">0원</dd>
+              </div>
+              <div class="breakdown-row">
+                <dt>무료배송 기준</dt>
+                <dd id="detail-threshold">0원</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- 판정 기준 안내 -->
+          <div class="rules-section">
+            <h3 class="rules-heading">판정 기준 안내</h3>
+            <ul class="rules-list">
+              <li class="rules-item">
+                <span class="rule-name is-free">무료배송</span>
+                <span class="rule-formula">결제 금액 ≥ 무료배송 기준</span>
+              </li>
+              <li class="rules-item">
+                <span class="rule-name is-add">추가 구매 안내</span>
+                <span class="rule-formula">기준 - 5,000원 ≤ 결제 금액 &lt; 기준</span>
+              </li>
+              <li class="rules-item">
+                <span class="rule-name is-paid">배송비 부과</span>
+                <span class="rule-formula">결제 금액 &lt; 기준 - 5,000원</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const VALIDATION_ERROR_MESSAGE = '값을 확인해 주세요';
+        const ADDITIONAL_PURCHASE_RANGE = 5000;
+
+        const form = document.getElementById('shipping-form');
+        const regularInput = document.getElementById('regular-price');
+        const discountInput = document.getElementById('discount-amount');
+        const thresholdInput = document.getElementById('free-shipping-threshold');
+        const resetBtn = document.getElementById('reset-btn');
+        const presetButtons = document.querySelectorAll('.preset-btn');
+
+        const emptyState = document.getElementById('empty-state');
+        const errorState = document.getElementById('error-state');
+        const errorMessage = document.getElementById('error-message');
+        const resultState = document.getElementById('result-state');
+
+        const resultSummary = document.getElementById('result-summary');
+        const paymentAmountValue = document.getElementById('payment-amount-value');
+        const judgmentLabelEl = document.getElementById('judgment-label');
+        const iconFree = document.getElementById('icon-free');
+        const iconAdd = document.getElementById('icon-add');
+        const iconPaid = document.getElementById('icon-paid');
+
+        const shortfallRow = document.getElementById('shortfall-row');
+        const shortfallMessageEl = document.getElementById('shortfall-message');
+        const shortfallAmountEl = document.getElementById('shortfall-amount');
+
+        const progressRatioEl = document.getElementById('progress-ratio');
+        const progressBarEl = document.getElementById('progress-bar');
+        const progressRectEl = document.getElementById('progress-rect');
+
+        const detailRegular = document.getElementById('detail-regular');
+        const detailDiscount = document.getElementById('detail-discount');
+        const detailPayment = document.getElementById('detail-payment');
+        const detailThreshold = document.getElementById('detail-threshold');
+
+        function formatWon(value) {
+          return value.toLocaleString('ko-KR');
+        }
+
+        function parseNumericInput(raw) {
+          const trimmed = String(raw).trim();
+          if (trimmed === '') {
+            return null;
+          }
+          const normalized = trimmed.replace(/,/g, '');
+          if (!/^-?\d+(\.\d+)?$/.test(normalized)) {
+            return null;
+          }
+          const num = Number(normalized);
+          if (!Number.isFinite(num)) {
+            return null;
+          }
+          return num;
+        }
+
+        function showEmpty() {
+          emptyState.classList.remove('hidden');
+          errorState.classList.add('hidden');
+          resultState.classList.add('hidden');
+        }
+
+        function showError(message) {
+          emptyState.classList.add('hidden');
+          resultState.classList.add('hidden');
+          errorMessage.textContent = message;
+          errorState.classList.remove('hidden');
+        }
+
+        function showResult(data) {
+          emptyState.classList.add('hidden');
+          errorState.classList.add('hidden');
+          resultState.classList.remove('hidden');
+
+          resultSummary.classList.remove('status-free', 'status-add', 'status-paid');
+          iconFree.classList.add('hidden');
+          iconAdd.classList.add('hidden');
+          iconPaid.classList.add('hidden');
+          progressRectEl.classList.remove(
+            'progress-fill-free',
+            'progress-fill-add',
+            'progress-fill-paid'
+          );
+
+          if (data.status === 'FREE') {
+            resultSummary.classList.add('status-free');
+            iconFree.classList.remove('hidden');
+            progressRectEl.classList.add('progress-fill-free');
+          } else if (data.status === 'ADD_MORE') {
+            resultSummary.classList.add('status-add');
+            iconAdd.classList.remove('hidden');
+            progressRectEl.classList.add('progress-fill-add');
+          } else {
+            resultSummary.classList.add('status-paid');
+            iconPaid.classList.remove('hidden');
+            progressRectEl.classList.add('progress-fill-paid');
+          }
+
+          paymentAmountValue.textContent = formatWon(data.paymentAmount);
+          judgmentLabelEl.textContent = data.judgmentLabel;
+
+          if (data.shortfallMessage !== null) {
+            shortfallMessageEl.textContent = data.shortfallMessage;
+            shortfallAmountEl.textContent = '부족 금액 ' + formatWon(data.shortfall) + '원';
+            shortfallRow.classList.remove('hidden');
+          } else {
+            shortfallMessageEl.textContent = '';
+            shortfallAmountEl.textContent = '';
+            shortfallRow.classList.add('hidden');
+          }
+
+          progressRatioEl.textContent =
+            formatWon(data.paymentAmount) + '원 / ' + formatWon(data.freeShippingThreshold) + '원';
+          progressBarEl.setAttribute('aria-valuenow', String(Math.round(data.progressPercent)));
+          progressRectEl.setAttribute('width', String(data.progressPercent));
+
+          detailRegular.textContent = formatWon(data.regularPrice) + '원';
+          detailDiscount.textContent = '-' + formatWon(data.discountAmount) + '원';
+          detailPayment.textContent = formatWon(data.paymentAmount) + '원';
+          detailThreshold.textContent = formatWon(data.freeShippingThreshold) + '원';
+        }
+
+        function runCalculation() {
+          const regularPrice = parseNumericInput(regularInput.value);
+          const discountAmount = parseNumericInput(discountInput.value);
+          const freeShippingThreshold = parseNumericInput(thresholdInput.value);
+
+          if (
+            regularPrice === null ||
+            discountAmount === null ||
+            freeShippingThreshold === null ||
+            regularPrice < 0 ||
+            discountAmount < 0 ||
+            freeShippingThreshold < 0 ||
+            discountAmount > regularPrice
+          ) {
+            showError(VALIDATION_ERROR_MESSAGE);
+            return;
+          }
+
+          const paymentAmount = Math.round((regularPrice - discountAmount) * 100) / 100;
+
+          let status;
+          let judgmentLabel;
+
+          if (paymentAmount >= freeShippingThreshold) {
+            status = 'FREE';
+            judgmentLabel = '무료배송';
+          } else if (paymentAmount >= freeShippingThreshold - ADDITIONAL_PURCHASE_RANGE) {
+            status = 'ADD_MORE';
+            judgmentLabel = '추가 구매 안내';
+          } else {
+            status = 'PAID';
+            judgmentLabel = '배송비 부과';
+          }
+
+          const shortfall =
+            status === 'FREE'
+              ? 0
+              : Math.round((freeShippingThreshold - paymentAmount) * 100) / 100;
+
+          const shortfallMessage =
+            status === 'FREE'
+              ? null
+              : formatWon(shortfall) + '원 더 구매하면 무료배송';
+
+          const progressPercent =
+            freeShippingThreshold === 0
+              ? 100
+              : Math.min(100, Math.max(0, (paymentAmount / freeShippingThreshold) * 100));
+
+          showResult({
+            regularPrice: regularPrice,
+            discountAmount: discountAmount,
+            freeShippingThreshold: freeShippingThreshold,
+            paymentAmount: paymentAmount,
+            status: status,
+            judgmentLabel: judgmentLabel,
+            shortfall: shortfall,
+            shortfallMessage: shortfallMessage,
+            progressPercent: progressPercent,
+          });
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          runCalculation();
+        });
+
+        resetBtn.addEventListener('click', function () {
+          regularInput.value = '';
+          discountInput.value = '';
+          thresholdInput.value = '';
+          showEmpty();
+        });
+
+        presetButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            regularInput.value = button.getAttribute('data-regular') || '';
+            discountInput.value = button.getAttribute('data-discount') || '';
+            thresholdInput.value = button.getAttribute('data-threshold') || '';
+            runCalculation();
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
-
